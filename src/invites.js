@@ -1,4 +1,22 @@
 import { storyStyles } from './story-styles.js';
+const invitesHero = document.querySelector('.invites-hero');
+if (invitesHero) {
+  const photos = ['garden.jpg', 'lantern.jpg', 'velvet.jpg', 'letter.jpg', 'royal-courtyard.jpg', 'confetti.jpg', 'royal-festivity.jpg'];
+  const grid = document.createElement('div');
+  grid.className = 'invitation-photo-grid';
+  grid.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 20; index++) {
+    const tile = document.createElement('div');
+    tile.className = 'invitation-photo-tile';
+    const photo = document.createElement('img');
+    photo.src = `${import.meta.env.BASE_URL}images/invites/${photos[index % photos.length]}`;
+    photo.alt = '';
+    photo.loading = 'lazy';
+    tile.append(photo);
+    grid.append(tile);
+  }
+  invitesHero.prepend(grid);
+}
 const list = document.querySelector('#story-grid');
 const filters = document.querySelector('#category-pills');
 const categories = ['All', ...new Set(storyStyles.map(style => style.category))];
