@@ -127,7 +127,7 @@ export function initImmersive() {
   // Each row is a set of short floating shelves, each stocked with several albums.
   shelf?.querySelectorAll('.library-shelf').forEach((row, rowIndex) => {
     const books = Array.from(row.querySelectorAll('.album-spine-button'));
-    const segmentCount = [3, 4, 3][rowIndex] || 3;
+    const segmentCount = 2;
     const track = row.querySelector('.shelf-track');
     track.replaceChildren();
     for (let segmentIndex = 0; segmentIndex < segmentCount; segmentIndex++) {
